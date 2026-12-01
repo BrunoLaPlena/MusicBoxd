@@ -111,7 +111,7 @@ Both applications are installed.
 
 PostgreSQL is installed locally and running as a Windows service.
 
-Database connectivity has been verified through an authenticated connection using `psql`.
+PostgreSQL server connectivity has been verified through an authenticated connection using `psql`.
 
 Verification:
 
@@ -126,15 +126,40 @@ To test an authenticated connection:
 psql -h localhost -p 5432 -U postgres -d postgres
 ```
 
-The local PostgreSQL installation contains databases from previous development coursework. MusicBoxd will use its own dedicated database and application credentials.
+The local PostgreSQL installation contains databases from previous development coursework. MusicBoxd uses its own dedicated database and application credentials.
 
 Existing databases and credentials must not be reused indiscriminately.
 
-### 4.2 pgAdmin
+### 4.2 MusicBoxd Application Database
+
+The dedicated MusicBoxd PostgreSQL database and application role were created and verified on 2026-12-01.
+
+| Component | Value |
+| --- | --- |
+| Database | `musicboxd` |
+| Owner and application role | `musicboxd_app` |
+| Login | Enabled |
+| Host | `localhost` |
+| Port | `5432` |
+
+The role password is configured outside version control through pgAdmin and is not documented in this repository.
+
+Authentication to `musicboxd` using `musicboxd_app` has been successfully verified through pgAdmin. Spring Boot has not yet been configured or verified to connect to this database.
+
+### 4.3 pgAdmin
 
 pgAdmin 4 is installed and successfully connected to the local PostgreSQL 18 server.
 
 It will be used for database inspection, SQL execution, and database administration.
+
+A separate server connection named `MusicBoxd App` is registered for the application database:
+
+| Component | Value |
+| --- | --- |
+| Host | `localhost` |
+| Port | `5432` |
+| Maintenance database | `musicboxd` |
+| Username | `musicboxd_app` |
 
 ## 5. Version Control
 
@@ -201,6 +226,8 @@ The following checks have been completed on the initial development machine:
 - [x] PostgreSQL server installed and running.
 - [x] PostgreSQL authenticated connection verified.
 - [x] pgAdmin installed and connected.
+- [x] Dedicated MusicBoxd database and application role created.
+- [x] Authentication to the MusicBoxd database verified through pgAdmin using the application role.
 - [x] Git installed and configured.
 - [x] GitHub CLI installed and authenticated.
 - [x] GitHub repository created and initialized.
@@ -215,7 +242,6 @@ The following checks have been completed on the initial development machine:
 
 The following tasks remain:
 
-- [ ] Create the dedicated MusicBoxd database and application user.
 - [ ] Configure environment-specific application settings.
 - [ ] Verify backend connectivity to the MusicBoxd database.
 

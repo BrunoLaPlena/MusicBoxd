@@ -74,6 +74,8 @@ Tasks:
 - [ ] Configure environment-specific settings.
 - [x] Establish a suitable `.gitignore`.
 - [x] Verify that both applications run independently.
+- [x] Create the dedicated MusicBoxd database and application role.
+- [x] Verify authentication to the MusicBoxd database using the application role.
 - [ ] Verify backend connectivity to PostgreSQL.
 
 Deliverables:
@@ -87,10 +89,11 @@ Deliverables:
 **Progress notes:**
 
 - Initial development tools have been installed and verified.
-- PostgreSQL connectivity has been tested successfully through both `psql` and pgAdmin.
+- PostgreSQL server connectivity has been tested successfully through both `psql` and pgAdmin.
+- The dedicated `musicboxd` database and `musicboxd_app` application role have been created. Authentication to the database has been verified through pgAdmin using the application role.
 - The public GitHub repository has been created and the initial documentation committed.
 - Detailed environment information is maintained in `docs/DEVELOPMENT_ENVIRONMENT.md`.
-- Application initialization and MusicBoxd-specific database configuration remain outstanding.
+- Spring Boot database connectivity and environment-specific application configuration remain outstanding.
 
 ### Phase 2 — Documentation and Development Workflow
 
