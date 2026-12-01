@@ -50,7 +50,7 @@ Deliverables:
 
 ### Phase 1 — Development Environment and Project Setup
 
-**Status:** In Progress
+**Status:** Completed
 
 Prepare the local development environment and initialize the repository.
 
@@ -70,8 +70,7 @@ Tasks:
 - [x] Configure Maven Wrapper.
 - [x] Initialize the Spring Boot backend.
 - [x] Initialize the Angular frontend.
-- [x] Configure Maven Wrapper.
-- [ ] Configure environment-specific settings.
+- [x] Configure environment-specific settings.
 - [x] Establish a suitable `.gitignore`.
 - [x] Verify that both applications run independently.
 - [x] Create the dedicated MusicBoxd database and application role.
@@ -93,7 +92,7 @@ Deliverables:
 - The dedicated `musicboxd` database and `musicboxd_app` application role have been created. Authentication to the database has been verified through pgAdmin using the application role.
 - The public GitHub repository has been created and the initial documentation committed.
 - Detailed environment information is maintained in `docs/DEVELOPMENT_ENVIRONMENT.md`.
-- Spring Boot database connectivity and environment-specific application configuration remain outstanding.
+- Spring Boot is configured to import local environment settings and its PostgreSQL connection has been verified.
 
 ### Phase 2 — Documentation and Development Workflow
 
@@ -317,61 +316,9 @@ Deliverable:
 
 Expand MusicBoxd beyond the initial track-rating experience.
 
-Features will be introduced incrementally, based on learning, practical needs, and project priorities.
+Features will be introduced incrementally, based on learning, practical needs, and project priorities. Future areas include albums and artists, reviews and listening history, collections, profiles and social features, discovery and recommendations, and additional clients.
 
-#### 9.1 Albums
-
-- Album catalogue and search.
-- Album detail pages.
-- Track listings.
-- Album ratings.
-- Album reviews.
-- Relationships between albums, tracks, and artists.
-
-#### 9.2 Artists
-
-- Artist catalogue and profiles.
-- Discographies.
-- Artist ratings and reviews.
-- Relationships between artists, albums, and songs.
-
-#### 9.3 Reviews and Listening History
-
-- Written reviews.
-- Listening diary.
-- Listening history.
-- Personal lists and collections.
-- Favourites.
-
-#### 9.4 User Profiles
-
-- Public user profiles.
-- User activity.
-- Rating history.
-- Personal statistics.
-- Profile customization.
-
-#### 9.5 Social Features
-
-- Following users.
-- Activity feeds.
-- Likes and comments.
-- Social interactions.
-- Evaluate real-time functionality if it becomes necessary.
-
-#### 9.6 Discovery and Recommendations
-
-- Advanced search and filtering.
-- Genre exploration.
-- Trending music.
-- Personalized recommendations.
-- User statistics and insights.
-
-#### 9.7 Additional Clients
-
-- Native Android application.
-- Desktop application.
-- Reuse the existing backend API.
+The authoritative MVP exclusions and future-scope summary are maintained in `REQUIREMENTS.md`.
 
 ## 4. Roadmap Management
 

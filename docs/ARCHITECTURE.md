@@ -103,7 +103,7 @@ Spotify credentials must never be exposed to the frontend.
 | Frontend IDE        | Visual Studio Code          |
 | API testing         | Postman or equivalent       |
 
-Exact versions will be selected and verified during Phase 1.
+Application versions are defined in the frontend and backend build configuration. The verified local development environment is documented in `DEVELOPMENT_ENVIRONMENT.md`.
 
 ## 5. Repository Structure
 
@@ -129,7 +129,8 @@ MusicBoxd/
 │   └── decisions/
 │       ├── 001-tech-stack.md
 │       ├── 002-spotify-api.md
-│       └── 003-database-design.md
+│       ├── 003-database-design.md
+│       └── 004-provider-track-identity.md
 │
 ├── .gitignore
 └── README.md
@@ -245,7 +246,7 @@ The backend will use Client Credentials Flow for public catalogue access.
 
 The initial integration will focus on:
 
-- Public track search with a minimum query length of two characters and 20 results per page.
+- Public track search with a minimum query length of two characters and page-based pagination of 20 results per page initially.
 - Track details: title, artists, album, release date or year, duration, artwork, and Spotify link.
 - Artist and album information associated with tracks.
 - Available artwork and metadata.
@@ -275,7 +276,7 @@ The backend will be responsible for:
 - Authorization.
 - Protecting user-specific operations.
 
-The exact authentication mechanism will be selected during backend implementation.
+Authentication will use Spring Security with server-side sessions. Session cookies will be secure and HttpOnly, and protected state-changing operations will use appropriate CSRF protection.
 
 ## 11. API Design
 
@@ -331,15 +332,4 @@ During Phase 8, the project will introduce appropriate deployment infrastructure
 
 ## 14. Future Architectural Evolution
 
-The architecture should be able to accommodate:
-
-- Additional music catalogue entities.
-- Reviews and listening history.
-- Social networking.
-- Recommendations.
-- Additional frontend clients.
-- Additional music providers.
-
-These capabilities do not justify implementing their infrastructure in advance.
-
-The modular monolith will remain the default architecture unless concrete requirements justify changing it.
+The modular monolith can evolve when concrete requirements introduce additional catalogue entities, user-generated features, social functionality, discovery, clients, or providers. These possibilities do not justify implementation in advance.

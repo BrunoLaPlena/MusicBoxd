@@ -215,25 +215,7 @@ A more complex multi-provider relationship model will only be introduced if addi
 
 ## Future Database Expansion
 
-The database will eventually support additional entities.
-
-Potential future entities include:
-
-- Albums.
-- Artists.
-- Reviews.
-- Listening history.
-- Lists.
-- Favourites.
-- User follows.
-- Comments.
-- Likes.
-
-Relationships between recordings, albums, artists, and releases may become more complex as the catalogue expands.
-
-These relationships should be designed when their corresponding features are implemented.
-
-The initial schema should not attempt to anticipate every future feature.
+Additional entities and more complex catalogue relationships will be designed only when their corresponding features are implemented. The initial schema should not anticipate every future feature.
 
 ## Database Technology and Persistence
 

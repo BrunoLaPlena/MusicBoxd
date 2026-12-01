@@ -197,13 +197,7 @@ The development environment and application dependencies use the following selec
 
 The selected versions have been checked for compatibility with the development environment.
 
-The following project configuration details remain to be established during application initialization:
-
-- Maven Wrapper version.
-- Maven distribution version used by the wrapper.
-- Exact dependency versions and generated project configuration.
-
-Application dependencies should be pinned through their respective build configuration files to ensure reproducible builds.
+Application dependencies and Maven Wrapper configuration are defined in the committed build files. Application dependency versions should remain managed through those files to ensure reproducible builds.
 
 ## 7. Environment Configuration
 
@@ -211,7 +205,7 @@ Development configuration should be kept separate from production configuration.
 
 Sensitive information, including database passwords and external API credentials, must not be committed to the repository.
 
-Environment-specific configuration should be supplied through appropriate environment variables or local configuration files excluded by `.gitignore`.
+Environment-specific configuration is supplied through a local `backend/.env` file, which Spring Boot imports during local development. The file must remain excluded from version control and must not contain committed secrets.
 
 ## 8. Verification Checklist
 
@@ -241,9 +235,7 @@ The following checks have been completed on the initial development machine:
 - [x] Verify both applications run independently.
 - [x] Verify backend connectivity to the MusicBoxd database.
 
-The following tasks remain:
-
-- [ ] Configure environment-specific application settings.
+Phase 1 environment and project setup verification is complete.
 
 ---
 

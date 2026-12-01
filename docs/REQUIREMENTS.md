@@ -42,7 +42,7 @@ The application must allow users to discover tracks using the external music cat
 - **FR-01.3:** Search must be available without MusicBoxd authentication.
 - **FR-01.4:** Search queries must contain at least two characters.
 - **FR-01.5:** The frontend must debounce search input by approximately 300 milliseconds.
-- **FR-01.6:** Search results must initially be limited to 20 tracks per page.
+- **FR-01.6:** Search must use page-based pagination and initially return 20 tracks per page.
 - **FR-01.7:** Users must be able to open individual track detail pages.
 - **FR-01.8:** Track detail pages must display title, artists, album, release date or year when available, duration, artwork, and a Spotify link.
 - **FR-01.9:** The application must associate each external provider track with an internal MusicBoxd catalogue entry.
@@ -70,7 +70,7 @@ Authenticated users must be able to rate tracks.
 - **FR-03.3:** Each user may have only one active rating per track.
 - **FR-03.4:** Updating a rating must replace the user's existing rating for that track.
 - **FR-03.5:** Users must be able to permanently delete their own ratings.
-- **FR-03.6:** Track detail pages must display the community average rating.
+- **FR-03.6:** Track detail pages must display the community average rating rounded to one decimal place.
 - **FR-03.7:** Track detail pages must display the total number of ratings.
 - **FR-03.8:** Community rating information must be available without MusicBoxd authentication.
 - **FR-03.9:** Unauthenticated users must not be able to submit, modify, or delete ratings.
@@ -103,6 +103,7 @@ The application must provide a basic and understandable navigation structure.
 - Users must only be able to modify their own private data.
 - External API credentials must remain on the backend.
 - Input must be validated on the server.
+- Authentication must use Spring Security with server-side sessions, secure HttpOnly cookies, and appropriate CSRF protection.
 
 ### NFR-03 — Data Integrity
 
@@ -180,17 +181,7 @@ The following features are part of the long-term vision but will not be implemen
 
 ## 5. Future Requirements
 
-Future versions may introduce additional requirements for:
-
-- Albums, artists, and more complex music relationships.
-- Reviews and listening history.
-- User profiles and statistics.
-- Social networking.
-- Recommendations and discovery.
-- Additional external music providers.
-- Additional application clients.
-
-These requirements will be specified in more detail when their respective development phases begin.
+Future requirements will be specified when the relevant development phase begins. The initial exclusions in this document define the current boundary of the MVP.
 
 ## 6. Requirements Management
 
