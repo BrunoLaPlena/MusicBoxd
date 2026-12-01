@@ -222,10 +222,12 @@ PostgreSQL will be the primary persistent data store.
 The initial schema will include:
 
 - Users.
-- Songs.
+- Tracks.
 - Ratings.
 
 MusicBoxd will own its internal identifiers and user-generated data.
+
+Each Spotify provider track will have its own internal MusicBoxd catalogue entry. Different provider tracks are not merged, even when they represent different versions of the same song.
 
 External music catalogue identifiers will be stored as references.
 
@@ -243,8 +245,8 @@ The backend will use Client Credentials Flow for public catalogue access.
 
 The initial integration will focus on:
 
-- Track search.
-- Track information.
+- Public track search with a minimum query length of two characters and 20 results per page.
+- Track details: title, artists, album, release date or year, duration, artwork, and Spotify link.
 - Artist and album information associated with tracks.
 - Available artwork and metadata.
 
@@ -264,6 +266,8 @@ MusicBoxd authentication is independent of Spotify authentication.
 
 Spotify credentials are used by the backend to access the external catalogue. MusicBoxd users do not need individual Spotify accounts to use the initial MVP.
 
+Catalogue information and community rating information are public. Authentication is required to create, update, delete, or view a user's personal ratings.
+
 The backend will be responsible for:
 
 - Password hashing.
@@ -281,7 +285,7 @@ Initial endpoint groups will include:
 
 - `/api/auth`
 - `/api/users`
-- `/api/songs`
+- `/api/tracks`
 - `/api/ratings`
 
 The exact endpoint definitions will be established during implementation.

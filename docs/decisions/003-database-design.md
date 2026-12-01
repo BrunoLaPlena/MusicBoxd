@@ -36,7 +36,7 @@ MusicBoxd is responsible for storing and managing:
 
 - User accounts.
 - Authentication information.
-- Song ratings.
+- Track ratings.
 - Written reviews.
 - Listening history.
 - User-created lists.
@@ -81,13 +81,15 @@ Expected information:
 
 Passwords must never be stored in plaintext.
 
-### Songs
+### Tracks
 
 Represents music catalogue entries known to MusicBoxd.
 
+Each external provider track is represented by a separate MusicBoxd catalogue entry. Different provider tracks are not merged, even when they represent different versions of the same song.
+
 Expected information:
 
-- Internal song ID.
+- Internal track ID.
 - External provider identifier.
 - External provider name.
 - Relevant timestamps.
@@ -98,13 +100,13 @@ The initial external provider will be Spotify.
 
 ### Ratings
 
-Represents a user's rating of a song.
+Represents a user's rating of a track.
 
 Expected information:
 
 - Internal rating ID.
 - User ID.
-- Song ID.
+- Track ID.
 - Rating value.
 - Creation timestamp.
 - Last update timestamp.
@@ -112,13 +114,13 @@ Expected information:
 Each rating must reference:
 
 - One existing user.
-- One existing MusicBoxd song.
+- One existing MusicBoxd track.
 
 ## Initial Relationships
 
 ```text
 +----------------+          +----------------+
-|     USERS      |          |     SONGS      |
+|     USERS      |          |     TRACKS     |
 +----------------+          +----------------+
 | id             |          | id             |
 | username       |          | provider       |
@@ -139,16 +141,16 @@ Each rating must reference:
               +--------------+
               | id           |
               | user_id      |
-              | song_id      |
+              | track_id     |
               | rating       |
               | created_at   |
               | updated_at   |
               +--------------+
 ```
 
-The relationship between users and songs is many-to-many through ratings.
+The relationship between users and tracks is many-to-many through ratings.
 
-A user can rate multiple songs, and a song can receive ratings from multiple users.
+A user can rate multiple tracks, and a track can receive ratings from multiple users.
 
 ## Data Integrity Rules
 
@@ -162,7 +164,7 @@ Internal MusicBoxd identifiers will be used for relationships between entities.
 
 ### Foreign Keys
 
-Ratings must reference existing users and songs.
+Ratings must reference existing users and tracks.
 
 Invalid references must be rejected by the database.
 
@@ -173,9 +175,9 @@ The following values must be unique:
 - Usernames.
 - Email addresses.
 - External provider identifiers within their provider namespace.
-- The combination of user ID and song ID in the ratings table.
+- The combination of user ID and track ID in the ratings table.
 
-The `(user_id, song_id)` constraint ensures that a user cannot have multiple active ratings for the same song.
+The `(user_id, track_id)` constraint ensures that a user cannot have multiple active ratings for the same track.
 
 ### Nullability
 
@@ -185,20 +187,20 @@ Optional metadata must be allowed to remain unavailable when appropriate.
 
 ### Rating Validation
 
-Rating values must fall within the rating scale defined by the application.
+Rating values must be stored as integers from 1 to 10. Each integer represents half a star, giving a displayed scale of 0.5–5 stars in half-star increments.
 
-The exact scale and increments will be established during implementation.
+Each user may have one active rating per track. Updating a rating replaces the existing value. Deleting a rating permanently removes its record.
 
 ## External Identifiers
 
 External identifiers must not be used as primary keys for internal MusicBoxd entities.
 
-For example, a song will have:
+For example, a track will have:
 
 - A MusicBoxd internal ID.
 - A Spotify track ID.
 
-Ratings will reference the MusicBoxd song ID.
+Ratings will reference the MusicBoxd track ID.
 
 This separation provides several advantages:
 

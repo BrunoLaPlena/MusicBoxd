@@ -59,7 +59,7 @@ Spotify's Authorization Code Flow is intended for access to individual Spotify u
 
 This is not required for the initial MVP.
 
-MusicBoxd users will not need to connect their Spotify accounts to search for and rate songs.
+MusicBoxd users will not need to connect their Spotify accounts to search for and rate tracks.
 
 ## Development Mode Restrictions
 
@@ -88,7 +88,7 @@ Spotify provides external music catalogue information.
 
 MusicBoxd owns:
 
-- Internal song identifiers.
+- Internal track identifiers.
 - User accounts.
 - Ratings.
 - Reviews.
@@ -111,8 +111,8 @@ External responses should be mapped to internal application models.
 
 The initial integration will prioritize:
 
-- Track search.
-- Track details.
+- Public track search with a minimum query length of two characters and 20 results per page.
+- Track details: title, artists, album, release date or year, duration, artwork, and Spotify link.
 - Artist information associated with tracks.
 - Album information associated with tracks.
 - Available artwork.
@@ -193,7 +193,7 @@ Disadvantages:
 ### Positive
 
 - Familiar and recognizable music catalogue.
-- Strong fit for the initial song discovery experience.
+- Strong fit for the initial track discovery experience.
 - Rich track, album, and artist metadata.
 - Straightforward integration through HTTP and JSON.
 - Reduces uncertainty about whether commonly known music is represented.

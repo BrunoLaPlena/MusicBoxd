@@ -166,7 +166,7 @@ Topics and tasks:
 Initial database entities:
 
 - Users.
-- Songs.
+- Tracks.
 - Ratings.
 
 Deliverable:
@@ -187,6 +187,7 @@ Tasks:
 - Understand HTTP requests and JSON responses.
 - Implement Spotify API communication.
 - Search for tracks.
+- Require at least two characters before searching, debounce frontend input by approximately 300 milliseconds, and return 20 results per page initially.
 - Retrieve detailed track information.
 - Map Spotify responses to internal application models.
 - Associate external Spotify identifiers with internal MusicBoxd records.
@@ -198,7 +199,7 @@ Tasks:
 
 Deliverable:
 
-- Backend capable of searching Spotify's music catalogue and returning application-ready song information.
+- Backend capable of searching Spotify's music catalogue and returning application-ready track information.
 
 ### Phase 6 — Frontend Foundations
 
@@ -226,7 +227,7 @@ Initial pages:
 - Homepage.
 - Search page.
 - Search results.
-- Song detail page.
+- Track detail page.
 - Login and registration pages.
 
 Deliverable:
@@ -243,11 +244,11 @@ Tasks:
 
 **Music catalogue**
 
-- Search for songs.
+- Search for tracks.
 - Display search results.
-- Open song detail pages.
-- Display available song metadata and artwork.
-- Associate Spotify tracks with internal MusicBoxd records.
+- Open track detail pages.
+- Display title, artists, album, release date or year, duration, artwork, and Spotify link.
+- Associate each Spotify provider track with an independent internal MusicBoxd catalogue entry.
 
 **User accounts**
 
@@ -259,12 +260,13 @@ Tasks:
 
 **Ratings**
 
-- Rate songs.
-- Enforce one active rating per user and song.
+- Rate tracks on a 0.5–5 star scale in half-star increments, stored as integers from 1 to 10.
+- Enforce one active rating per user and track.
 - Edit existing ratings.
-- Delete ratings.
+- Permanently delete ratings.
 - Display community average ratings.
 - Display total rating counts.
+- Allow authenticated users to view their own ratings.
 
 **Integration and quality**
 
@@ -277,7 +279,7 @@ Tasks:
 
 Deliverable:
 
-- Working MusicBoxd MVP supporting song discovery, user accounts, and song ratings.
+- Working MusicBoxd MVP supporting track discovery, user accounts, and track ratings.
 
 ### Phase 8 — Quality, Deployment, and Maintenance
 
@@ -310,7 +312,7 @@ Deliverable:
 
 **Status:** Future
 
-Expand MusicBoxd beyond the initial song-rating experience.
+Expand MusicBoxd beyond the initial track-rating experience.
 
 Features will be introduced incrementally, based on learning, practical needs, and project priorities.
 
