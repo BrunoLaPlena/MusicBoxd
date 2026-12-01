@@ -239,11 +239,11 @@ The following checks have been completed on the initial development machine:
 - [x] Verify Actuator health endpoint.
 - [x] Initialize the Angular frontend.
 - [x] Verify both applications run independently.
+- [x] Verify backend connectivity to the MusicBoxd database.
 
 The following tasks remain:
 
 - [ ] Configure environment-specific application settings.
-- [ ] Verify backend connectivity to the MusicBoxd database.
 
 ---
 

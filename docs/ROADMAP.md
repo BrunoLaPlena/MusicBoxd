@@ -76,7 +76,7 @@ Tasks:
 - [x] Verify that both applications run independently.
 - [x] Create the dedicated MusicBoxd database and application role.
 - [x] Verify authentication to the MusicBoxd database using the application role.
-- [ ] Verify backend connectivity to PostgreSQL.
+- [x] Verify backend connectivity to PostgreSQL.
 
 Deliverables:
 
