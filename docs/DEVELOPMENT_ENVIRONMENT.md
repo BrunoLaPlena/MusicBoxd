@@ -144,7 +144,7 @@ The dedicated MusicBoxd PostgreSQL database and application role were created an
 
 The role password is configured outside version control through pgAdmin and is not documented in this repository.
 
-Authentication to `musicboxd` using `musicboxd_app` has been successfully verified through pgAdmin. Spring Boot has not yet been configured or verified to connect to this database.
+Authentication to `musicboxd` using `musicboxd_app` has been successfully verified through pgAdmin. Spring Boot imports the local environment configuration and its connection to this database has been verified.
 
 ### 4.3 pgAdmin
 

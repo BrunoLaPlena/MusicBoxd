@@ -96,25 +96,25 @@ Deliverables:
 
 ### Phase 2 — Documentation and Development Workflow
 
-**Status:** Pending
+**Status:** Completed
 
 Establish the documentation and development practices that will be used throughout the project.
 
 Tasks:
 
-- Create and maintain the project README.
-- Create the roadmap, requirements, and architecture documents.
-- Establish Architecture Decision Records (ADRs).
-- Define Git branching and commit conventions.
-- Establish a basic issue-tracking workflow.
-- Document the development and execution procedures.
-- Keep documentation synchronized with implementation decisions.
+- [x] Create and maintain the project README.
+- [x] Create the roadmap, requirements, and architecture documents.
+- [x] Establish Architecture Decision Records (ADRs).
+- [x] Define Git branching and commit conventions.
+- [x] Keep the roadmap as the planning tool; defer GitHub Issues until project complexity makes them useful.
+- [x] Document the development and execution procedures.
+- [x] Keep documentation synchronized with implementation decisions.
 
 Deliverables:
 
-- Documented repository.
-- Established Git workflow.
-- Initial development conventions.
+- [x] Documented repository.
+- [x] Established Git workflow.
+- [x] Initial development conventions.
 
 ### Phase 3 — Backend Foundations
 
@@ -326,7 +326,7 @@ This roadmap represents the current intended direction, not an inflexible develo
 
 Phases may be adjusted when new information, technical constraints, or learning opportunities justify doing so.
 
-Detailed implementation tasks should be tracked separately using GitHub Issues or an equivalent issue-tracking system.
+The roadmap is the current planning tool. GitHub Issues or an equivalent issue-tracking system may be introduced later if project complexity makes them useful.
 
 Major architectural and technology decisions should be documented through Architecture Decision Records.
 

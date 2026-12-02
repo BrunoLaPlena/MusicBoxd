@@ -130,7 +130,8 @@ MusicBoxd/
 │       ├── 001-tech-stack.md
 │       ├── 002-spotify-api.md
 │       ├── 003-database-design.md
-│       └── 004-provider-track-identity.md
+│       ├── 004-provider-track-identity.md
+│       └── 005-session-authentication.md
 │
 ├── .gitignore
 └── README.md
