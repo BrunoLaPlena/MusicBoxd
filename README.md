@@ -44,12 +44,12 @@ The backend imports a local `backend/.env` file. It must provide the database pa
 
 4. In a second terminal, start the frontend:
 
-```bash
-cd frontend
-npm start
-```
+   ```bash
+   cd frontend
+   npm start
+   ```
 
-Open [http://localhost:4200](http://localhost:4200) to access the Angular application. Confirm the backend health endpoint and frontend independently after starting them locally.
+   Open [http://localhost:4200](http://localhost:4200) to access the Angular application. Confirm the backend health endpoint and frontend independently after starting them locally.
 
 ## Common Commands
 
