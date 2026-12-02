@@ -42,13 +42,12 @@ The backend imports a local `backend/.env` file. It must provide the database pa
 
    After it starts, manually verify the health endpoint at [http://localhost:8080/actuator/health](http://localhost:8080/actuator/health). The endpoint should report `UP`.
 
-````markdown
 4. In a second terminal, start the frontend:
 
-   ```powershell
-   cd frontend
-   npm start
-   ```
+```bash
+cd frontend
+npm start
+```
 
 Open [http://localhost:4200](http://localhost:4200) to access the Angular application. Confirm the backend health endpoint and frontend independently after starting them locally.
 
@@ -60,7 +59,6 @@ From `frontend/`:
 npm test
 npm run build
 ```
-````
 
 From `backend/`:
 
