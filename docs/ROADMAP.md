@@ -76,6 +76,7 @@ Tasks:
 - [x] Create the dedicated MusicBoxd database and application role.
 - [x] Verify authentication to the MusicBoxd database using the application role.
 - [x] Verify backend connectivity to PostgreSQL.
+- [x] Verify that applications start and local configuration works.
 
 Deliverables:
 
@@ -108,6 +109,7 @@ Tasks:
 - [x] Define Git branching and commit conventions.
 - [x] Keep the roadmap as the planning tool; defer GitHub Issues until project complexity makes them useful.
 - [x] Document the development and execution procedures.
+- [x] Establish test execution conventions and document the development testing workflow.
 - [x] Keep documentation synchronized with implementation decisions.
 
 Deliverables:
@@ -135,8 +137,9 @@ Topics and tasks:
 - Input validation.
 - Error handling and exception management.
 - Logging.
-- Unit and integration testing.
-- JUnit and Spring Boot testing tools.
+- Introduce JUnit 5 for unit tests and Mockito for dependency mocking where relevant.
+- Introduce Spring Boot Test for Spring application components and endpoint tests.
+- Write unit tests for business logic and tests for important REST API endpoints.
 
 Deliverable:
 
@@ -163,7 +166,8 @@ Topics and tasks:
 - JPA and Hibernate fundamentals.
 - Entities and repositories.
 - Database migrations with Flyway.
-- Persistence and integration testing.
+- Test persistence, relationships, constraints, and Flyway migrations.
+- Introduce Testcontainers for isolated PostgreSQL integration tests when relevant.
 
 Initial database entities:
 
@@ -197,7 +201,7 @@ Tasks:
 - Handle API errors, timeouts, and rate limits.
 - Implement appropriate caching.
 - Review Spotify developer policies and data usage restrictions.
-- Test search quality and metadata availability.
+- Test API communication, response mapping, error handling, search quality, and metadata availability.
 
 Deliverable:
 
@@ -223,6 +227,7 @@ Topics and tasks:
 - Styling and reusable components.
 - Responsive layouts.
 - Basic accessibility.
+- Introduce Angular component and service tests.
 
 Initial pages:
 
@@ -275,7 +280,7 @@ Tasks:
 - Connect all application layers.
 - Implement appropriate validation.
 - Handle errors across the application.
-- Test complete user workflows.
+- Perform integration and end-to-end testing of complete user workflows.
 - Review basic application security.
 - Improve usability and responsive layouts.
 
@@ -292,7 +297,7 @@ Prepare the MVP for deployment and more realistic usage.
 Tasks:
 
 - Review application architecture and code quality.
-- Expand automated testing.
+- Establish CI pipelines, regression testing, and automated quality checks.
 - Review security and authentication.
 - Improve logging and error reporting.
 - Review performance and database queries.
@@ -303,7 +308,6 @@ Tasks:
 - Configure production database.
 - Configure domain and HTTPS.
 - Implement database backups.
-- Establish basic CI pipelines.
 - Document deployment and recovery procedures.
 
 Deliverable:

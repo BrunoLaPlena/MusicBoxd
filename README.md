@@ -66,6 +66,8 @@ From `backend/`:
 .\mvnw.cmd test
 ```
 
+Run backend tests from the `backend/` directory as functionality is developed. The default Spring Boot context-loading test is a useful startup and configuration smoke test, but meaningful business-logic, endpoint, and database tests are also required when those areas are implemented.
+
 ## Development Workflow
 
 `main` is the stable branch. Use short-lived branches for meaningful work:
@@ -95,6 +97,14 @@ git merge feature/track-search
 ```
 
 The roadmap is the current planning tool. GitHub Issues can be introduced later if project complexity makes them useful.
+
+For each functional change:
+
+1. Understand the functionality and expected behaviour.
+2. Implement the functionality.
+3. Write and execute relevant tests, including important edge cases.
+4. Review the results and verify that the tests are meaningful.
+5. Commit the implementation once relevant tests pass.
 
 ## Documentation
 

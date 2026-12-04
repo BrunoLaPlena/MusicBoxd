@@ -298,26 +298,27 @@ API request and response models should be documented and validated.
 
 ## 12. Testing Strategy
 
-Testing will be introduced progressively.
+Testing is a continuous part of incremental development. Tests will be written alongside functionality, at the level appropriate to the behaviour being verified, rather than being deferred until the end of the project.
 
-### Backend
+The purpose of testing is to verify expected behaviour, prevent regressions, and provide confidence when existing functionality changes. The project will avoid arbitrary code-coverage targets, unnecessary testing infrastructure, and overengineering. AI-generated tests must be reviewed to confirm that they meaningfully verify the intended behaviour.
 
-- Unit tests for business logic.
-- Integration tests for persistence and services.
-- API endpoint tests.
-- External integration tests using controlled responses where appropriate.
+### 12.1 Testing Levels
 
-### Frontend
+- **Unit tests** verify individual components or pieces of business logic in isolation.
+- **Integration tests** verify that multiple components work together correctly, including database persistence and external integrations.
+- **End-to-end tests** verify complete application workflows from the user's perspective.
 
-- Component tests.
-- Service tests.
-- Tests for important user interactions.
+### 12.2 Progressive Strategy
 
-### Integration
+Testing practices and tools will be introduced when they become relevant to the functionality being developed. Backend foundations will introduce unit tests, Spring application tests, and endpoint tests. Database work will add persistence, relationship, constraint, and migration tests. Spotify work will test API communication, response mapping, and error handling. Frontend work will introduce Angular component and service tests. Complete workflows will be covered by integration and end-to-end tests as the MVP comes together.
 
-- Validate communication between frontend and backend.
-- Test complete user workflows.
-- Verify error handling and data consistency.
+The intended backend testing tools are JUnit 5 as the test framework, Spring Boot Test for Spring application components, Mockito for mocking dependencies in unit tests, and Testcontainers for isolated PostgreSQL integration tests. These tools will be introduced when relevant; they are not all required at project setup.
+
+The default Spring Boot context-loading test (`@SpringBootTest` with `contextLoads()`) is a useful smoke test for application startup and configuration. It does not replace meaningful tests for business logic, API endpoints, or database operations.
+
+### 12.3 Test Scope
+
+Backend tests will cover business logic, persistence and service integration, API endpoints, and external integrations using controlled responses where appropriate. Frontend tests will cover components, services, and important user interactions. Integration and end-to-end tests will validate communication between application layers, complete workflows, error handling, and data consistency.
 
 ## 13. Deployment Strategy
 
