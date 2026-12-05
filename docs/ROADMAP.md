@@ -193,7 +193,7 @@ Tasks:
 - Understand HTTP requests and JSON responses.
 - Implement Spotify API communication.
 - Search for tracks.
-- Require at least two characters before searching, debounce frontend input by approximately 300 milliseconds, and return 20 results per page initially.
+- Require a non-blank search query between two and 100 characters, debounce frontend input by approximately 300 milliseconds, and return 20 results per page initially.
 - Retrieve detailed track information.
 - Map Spotify responses to internal application models.
 - Associate external Spotify identifiers with internal MusicBoxd records.

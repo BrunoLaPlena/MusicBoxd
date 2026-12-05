@@ -111,7 +111,7 @@ External responses should be mapped to internal application models.
 
 The initial integration will prioritize:
 
-- Public track search with a minimum query length of two characters and 20 results per page.
+- Public track search requiring a non-blank query between two and 100 characters and 20 results per page.
 - Track details: title, artists, album, release date or year, duration, artwork, and Spotify link.
 - Artist information associated with tracks.
 - Album information associated with tracks.

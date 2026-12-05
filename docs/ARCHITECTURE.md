@@ -247,7 +247,7 @@ The backend will use Client Credentials Flow for public catalogue access.
 
 The initial integration will focus on:
 
-- Public track search with a minimum query length of two characters and page-based pagination of 20 results per page initially.
+- Public track search requiring a non-blank query between two and 100 characters, with page-based pagination of 20 results per page initially.
 - Track details: title, artists, album, release date or year, duration, artwork, and Spotify link.
 - Artist and album information associated with tracks.
 - Available artwork and metadata.

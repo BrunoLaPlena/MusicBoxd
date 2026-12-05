@@ -40,7 +40,7 @@ The application must allow users to discover tracks using the external music cat
 - **FR-01.1:** Users must be able to search public Spotify tracks by title.
 - **FR-01.2:** Users must be able to search public Spotify tracks using an artist's name.
 - **FR-01.3:** Search must be available without MusicBoxd authentication.
-- **FR-01.4:** Search queries must contain at least two characters.
+- **FR-01.4:** Search queries are required, must not be blank, and must contain between two and 100 characters.
 - **FR-01.5:** The frontend must debounce search input by approximately 300 milliseconds.
 - **FR-01.6:** Search must use page-based pagination and initially return 20 tracks per page.
 - **FR-01.7:** Users must be able to open individual track detail pages.
